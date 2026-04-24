@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bookstore · Design Principles Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161d;
+    --surface2: #1a1e28;
+    --border: #252936;
+    --border2: #2e3445;
+    --text: #c8cdd8;
+    --text-dim: #6b7280;
+    --text-bright: #edf0f7;
+    --accent: #f0a04b;
+    --accent2: #e8885a;
+    --accent3: #7ecdc4;
+    --accent4: #9b8afb;
+    --accent5: #f472b6;
+    --glow-orange: rgba(240,160,75,0.18);
+    --glow-teal: rgba(126,205,196,0.15);
+    --glow-purple: rgba(155,138,251,0.15);
+    --hl-bg: rgba(240,160,75,0.13);
+    --hl-border: rgba(240,160,75,0.55);
+    --hl-glow: 0 0 0 2px rgba(240,160,75,0.22), 0 0 24px rgba(240,160,75,0.15);
+    --code-bg: #0a0c10;
+    --scrollbar: #252936;
+    --scrollbar-thumb: #3a4055;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 15px; scroll-behavior: smooth; height: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.9rem 1.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    z-index: 40;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--accent3); }
+  .tagline {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    border-left: 1px solid var(--border2);
+    padding-left: 1.2rem;
+    font-style: italic;
+  }
+  .badge-row {
+    display: flex;
+    gap: 0.45rem;
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .hdr-badge {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .hdr-badge.g { border-color: var(--accent3); color: var(--accent3); background: rgba(126,205,196,0.07); }
+  .hdr-badge.s { border-color: var(--accent4); color: var(--accent4); background: rgba(155,138,251,0.07); }
+  .hdr-badge.c { border-color: var(--accent); color: var(--accent); background: rgba(240,160,75,0.07); }
+
+  /* ── LAYOUT ── */
+  .main-layout {
+    flex: 1 1 0;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+    height: 0;
+  }
+
+  /* ── LEFT: CODE PANEL ── */
+  .code-panel {
+    flex: 1 1 60%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .code-header {
+    flex-shrink: 0;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .code-filename {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-left: 0.4rem;
+  }
+  .code-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    background: var(--code-bg);
+    padding: 1rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar);
+    position: relative;
+  }
+  .code-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+  .code-scroll::-webkit-scrollbar-track { background: var(--scrollbar); }
+  .code-scroll::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+
+  /* ── CODE BLOCK ── */
+  pre.code-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: #abb2bf;
+    white-space: pre;
+    tab-size: 4;
+    padding: 0 1rem 2rem 0;
+  }
+
+  /* Highlighted sections */
+  .code-section {
+    display: block;
+    padding: 0 0.8rem;
+    border-radius: 4px;
+    transition: background 0.3s ease, box-shadow 0.3s ease, border-left 0.3s ease;
+    border-left: 3px solid transparent;
+  }
+  .code-section.active {
+    background: var(--hl-bg) !important;
+    border-left-color: var(--hl-border) !important;
+    box-shadow: var(--hl-glow) !important;
+  }
+  .code-section.active-teal {
+    background: rgba(126,205,196,0.1) !important;
+    border-left-color: rgba(126,205,196,0.6) !important;
+    box-shadow: 0 0 0 2px rgba(126,205,196,0.15), 0 0 24px rgba(126,205,196,0.1) !important;
+  }
+  .code-section.active-purple {
+    background: rgba(155,138,251,0.1) !important;
+    border-left-color: rgba(155,138,251,0.6) !important;
+    box-shadow: 0 0 0 2px rgba(155,138,251,0.15), 0 0 24px rgba(155,138,251,0.1) !important;
+  }
+
+  /* syntax colours */
+  .kw  { color: #c678dd; }
+  .kw2 { color: #e06c75; }
+  .ty  { color: #e5c07b; }
+  .fn  { color: #61afef; }
+  .str { color: #98c379; }
+  .num { color: #d19a66; }
+  .cm  { color: #5c6370; font-style: italic; }
+  .cm-h{ color: #7e8a9e; font-style: italic; }
+  .an  { color: #56b6c2; }
+
+  /* ── RIGHT: PANEL ── */
+  .panel {
+    flex: 0 0 380px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .panel-tabs {
+    flex-shrink: 0;
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 0.75rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(240,160,75,0.05); }
+  .tab-btn:hover:not(.active) { color: var(--text); background: var(--surface2); }
+
+  .panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar);
+    padding: 0;
+  }
+  .panel-body::-webkit-scrollbar { width: 5px; }
+  .panel-body::-webkit-scrollbar-track { background: transparent; }
+  .panel-body::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+
+  .tab-content { display: none; padding: 0; }
+  .tab-content.visible { display: block; }
+
+  /* ── PRINCIPLE CARDS ── */
+  .section-heading {
+    font-family: 'Fraunces', serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+    padding: 1rem 1rem 0.4rem;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 2;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-card {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.18s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .p-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    transition: opacity 0.2s;
+    opacity: 0;
+  }
+  .p-card:hover { background: var(--surface2); }
+  .p-card:hover::before { opacity: 1; }
+  .p-card.grasp::before { background: var(--accent3); }
+  .p-card.solid::before { background: var(--accent4); }
+  .p-card.pattern::before { background: var(--accent); }
+  .p-card.active-card { background: var(--surface2); }
+  .p-card.active-card::before { opacity: 1; }
+
+  .p-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+  .p-badge {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em; 
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .p-badge.grasp { background: rgba(126,205,196,0.14); color: var(--accent3); }
+  .p-badge.solid { background: rgba(155,138,251,0.14); color: var(--accent4); }
+  .p-badge.pattern { background: rgba(240,160,75,0.14); color: var(--accent); }
+
+  .p-name {
+    font-family: 'Fraunces', serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-bright);
+  }
+  .p-abbr {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+  .p-desc {
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .p-where {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+  .p-where span {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    margin: 0.1rem 0.15rem 0.1rem 0;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    font-size: 0.65rem;
+  }
+  .p-where span:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── MAP TAB ── */
+  .map-intro {
+    padding: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .map-class {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .map-class:hover { background: var(--surface2); }
+  .map-class-name {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--text-bright);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .map-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .map-tag {
+    font-size: 0.62rem;
+    padding: 0.12rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+  }
+  .map-tag.grasp { background: rgba(126,205,196,0.12); color: var(--accent3); border: 1px solid rgba(126,205,196,0.25); }
+  .map-tag.solid { background: rgba(155,138,251,0.12); color: var(--accent4); border: 1px solid rgba(155,138,251,0.25); }
+  .map-tag.pattern { background: rgba(240,160,75,0.12); color: var(--accent); border: 1px solid rgba(240,160,75,0.25); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text-bright);
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 100;
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── PROGRESS BAR ── */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header>
+  <div class="logo">Book<span>store</span></div>
+  <div class="tagline">Design Principles · Interactive Showcase</div>
+  <div class="badge-row">
+    <span class="hdr-badge g">9 GRASP</span>
+    <span class="hdr-badge s">5 SOLID</span>
+    <span class="hdr-badge c">4 Patterns</span>
+  </div>
+</header>
+
+<div class="main-layout">
+
+  <!-- ═══════════════════════════════════════════
+       LEFT — CODE PANEL
+  ═══════════════════════════════════════════ -->
+  <div class="code-panel">
+    <div class="code-header">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="code-filename">BookstoreDesignPrinciples.java</span>
+    </div>
+    <div class="code-scroll" id="codeScroll">
+<pre class="code-body"><span class="cm">/**
+ * ============================================================
+ *  B O O K S T O R E   —   Design Principles Showcase
+ * ============================================================
+ *
+ *  This single file demonstrates all 9 GRASP principles,
+ *  all 5 SOLID principles, and 4 Creational Design Patterns
+ *  (Singleton, Factory, Builder, Prototype) through a coherent
+ *  online bookstore domain.
+ *
+ *  Domain at a glance:
+ *    - Customers browse and order Books
+ *    - Orders are processed through a Payment pipeline
+ *    - Notifications are sent after checkout
+ *    - An inventory tracks stock
+ *    - A report system summarises sales
+ *
+ *  Read top-to-bottom; each class/method carries a comment
+ *  explaining exactly which principle it demonstrates and why.
+ * ============================================================
+ */</span>
+
+<span class="kw">import</span> java.util.*;
+<span class="kw">import</span> java.time.LocalDateTime;
+<span class="kw">import</span> java.time.format.DateTimeFormatter;
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  CREATIONAL PATTERN 1 — SINGLETON
+//
+//  Problem:  The bookstore needs exactly one shared inventory
+//            counter. If two parts of the app each create their
+//            own Inventory object, stock counts drift apart.
+//  Solution: Singleton guarantees one and only one instance
+//            exists, and every caller gets that same object.
+//  Why here: Inventory is a perfect singleton candidate —
+//            it's a shared resource with mutable global state.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-inventory"><span class="kw">class</span> <span class="ty">Inventory</span> {
+
+    <span class="kw">private static</span> <span class="ty">Inventory</span> instance;
+    <span class="kw">private final</span> <span class="ty">Map</span>&lt;<span class="ty">String</span>, <span class="ty">Integer</span>&gt; stock = <span class="kw">new</span> <span class="ty">HashMap</span>&lt;&gt;();
+
+    <span class="cm">// Private constructor — nobody can call `new Inventory()` from outside.</span>
+    <span class="kw">private</span> <span class="fn">Inventory</span>() {
+        <span class="cm">// Seed some stock</span>
+        stock.<span class="fn">put</span>(<span class="str">"978-0-13-110362-7"</span>, <span class="num">12</span>);   <span class="cm">// The C Programming Language</span>
+        stock.<span class="fn">put</span>(<span class="str">"978-0-201-63361-0"</span>, <span class="num">8</span>);    <span class="cm">// Design Patterns (GoF)</span>
+        stock.<span class="fn">put</span>(<span class="str">"978-0-13-468599-1"</span>, <span class="num">5</span>);    <span class="cm">// Clean Code</span>
+    }
+
+    <span class="cm">// GRASP — INFORMATION EXPERT (see below) also lives here:
+    // Inventory is the only class that holds stock data, so it is
+    // the expert for answering stock-related queries.
+    //
+    // SOLID — SINGLE RESPONSIBILITY: Inventory only manages stock.
+    // It does not send emails, process payments, or format reports.</span>
+    <span class="kw">public static</span> <span class="ty">Inventory</span> <span class="fn">getInstance</span>() {
+        <span class="kw">if</span> (instance == <span class="kw">null</span>) {
+            instance = <span class="kw">new</span> <span class="ty">Inventory</span>();
+        }
+        <span class="kw">return</span> instance;
+    }
+
+    <span class="cm">// GRASP — INFORMATION EXPERT
+    // The responsibility to check whether a book is available
+    // belongs here because this class owns the stock data.</span>
+    <span class="kw">public boolean</span> <span class="fn">isAvailable</span>(<span class="ty">String</span> isbn, <span class="kw">int</span> quantity) {
+        <span class="kw">return</span> stock.<span class="fn">getOrDefault</span>(isbn, <span class="num">0</span>) &gt;= quantity;
+    }
+
+    <span class="kw">public void</span> <span class="fn">reduce</span>(<span class="ty">String</span> isbn, <span class="kw">int</span> quantity) {
+        stock.<span class="fn">merge</span>(isbn, -quantity, <span class="ty">Integer</span>::sum);
+    }
+
+    <span class="kw">public int</span> <span class="fn">getStock</span>(<span class="ty">String</span> isbn) {
+        <span class="kw">return</span> stock.<span class="fn">getOrDefault</span>(isbn, <span class="num">0</span>);
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  CORE DOMAIN — BOOK
+//
+//  SOLID — SINGLE RESPONSIBILITY
+//  Book only represents book data. It does not calculate prices
+//  with tax, check inventory, or format receipts.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-book"><span class="kw">class</span> <span class="ty">Book</span> {
+    <span class="kw">private final</span> <span class="ty">String</span> isbn;
+    <span class="kw">private final</span> <span class="ty">String</span> title;
+    <span class="kw">private final</span> <span class="ty">String</span> author;
+    <span class="kw">private final double</span> price;
+
+    <span class="kw">public</span> <span class="fn">Book</span>(<span class="ty">String</span> isbn, <span class="ty">String</span> title, <span class="ty">String</span> author, <span class="kw">double</span> price) {
+        <span class="kw">this</span>.isbn   = isbn;
+        <span class="kw">this</span>.title  = title;
+        <span class="kw">this</span>.author = author;
+        <span class="kw">this</span>.price  = price;
+    }
+
+    <span class="cm">// GRASP — INFORMATION EXPERT
+    // Book owns its own data, so it is the right place to expose
+    // that data.</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getIsbn</span>()   { <span class="kw">return</span> isbn; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getTitle</span>()  { <span class="kw">return</span> title; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getAuthor</span>() { <span class="kw">return</span> author; }
+    <span class="kw">public double</span> <span class="fn">getPrice</span>()  { <span class="kw">return</span> price; }
+
+    <span class="cm">// CREATIONAL PATTERN — PROTOTYPE
+    // Problem:  A "recommended books" list sometimes needs a copy
+    //           of an existing Book with a discounted price.
+    // Solution: Prototype — clone the object, then mutate the copy.</span>
+    <span class="kw">public</span> <span class="ty">Book</span> <span class="fn">cloneWithDiscount</span>(<span class="kw">double</span> discountPercent) {
+        <span class="kw">double</span> discountedPrice = <span class="kw">this</span>.price * (<span class="num">1</span> - discountPercent / <span class="num">100</span>);
+        <span class="kw">return new</span> <span class="ty">Book</span>(<span class="kw">this</span>.isbn, <span class="kw">this</span>.title + <span class="str">" [SALE]"</span>, <span class="kw">this</span>.author, discountedPrice);
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">toString</span>() {
+        <span class="kw">return</span> <span class="ty">String</span>.<span class="fn">format</span>(<span class="str">"\"%s\" by %s — $%.2f (ISBN: %s)"</span>, title, author, price, isbn);
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  CREATIONAL PATTERN — BUILDER
+//
+//  Problem:  An Order has many optional fields: coupon code,
+//            gift wrapping, delivery notes, priority shipping…
+//            A constructor with 8 parameters is unreadable.
+//  Solution: Builder pattern — construct step by step using
+//            descriptive method names; call build() at the end.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-order"><span class="kw">class</span> <span class="ty">Order</span> {
+
+    <span class="kw">private final</span> <span class="ty">String</span> orderId;
+    <span class="kw">private final</span> <span class="ty">String</span> customerId;
+    <span class="kw">private final</span> <span class="ty">List</span>&lt;<span class="ty">Book</span>&gt; books;
+    <span class="kw">private final</span> <span class="ty">String</span> couponCode;
+    <span class="kw">private final boolean</span> giftWrapped;
+    <span class="kw">private final</span> <span class="ty">String</span> deliveryNote;
+    <span class="kw">private final boolean</span> priorityShipping;
+    <span class="kw">private final</span> <span class="ty">LocalDateTime</span> createdAt;
+
+    <span class="cm">// Private constructor — only the Builder can create an Order.</span>
+    <span class="kw">private</span> <span class="fn">Order</span>(<span class="ty">Builder</span> builder) {
+        <span class="kw">this</span>.orderId          = builder.orderId;
+        <span class="kw">this</span>.customerId       = builder.customerId;
+        <span class="kw">this</span>.books            = <span class="ty">Collections</span>.<span class="fn">unmodifiableList</span>(builder.books);
+        <span class="kw">this</span>.couponCode       = builder.couponCode;
+        <span class="kw">this</span>.giftWrapped      = builder.giftWrapped;
+        <span class="kw">this</span>.deliveryNote     = builder.deliveryNote;
+        <span class="kw">this</span>.priorityShipping = builder.priorityShipping;
+        <span class="kw">this</span>.createdAt        = <span class="ty">LocalDateTime</span>.<span class="fn">now</span>();
+    }
+
+    <span class="cm">// GRASP — INFORMATION EXPERT
+    // Order owns the list of books, so it is the right class to
+    // calculate the subtotal.</span>
+    <span class="kw">public double</span> <span class="fn">calculateSubtotal</span>() {
+        <span class="kw">return</span> books.<span class="fn">stream</span>().<span class="fn">mapToDouble</span>(<span class="ty">Book</span>::getPrice).<span class="fn">sum</span>();
+    }
+
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getOrderId</span>()      { <span class="kw">return</span> orderId; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getCustomerId</span>()   { <span class="kw">return</span> customerId; }
+    <span class="kw">public</span> <span class="ty">List</span>&lt;<span class="ty">Book</span>&gt; <span class="fn">getBooks</span>()    { <span class="kw">return</span> books; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getCouponCode</span>()   { <span class="kw">return</span> couponCode; }
+    <span class="kw">public boolean</span> <span class="fn">isGiftWrapped</span>()  { <span class="kw">return</span> giftWrapped; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getDeliveryNote</span>() { <span class="kw">return</span> deliveryNote; }
+    <span class="kw">public boolean</span> <span class="fn">isPriority</span>()     { <span class="kw">return</span> priorityShipping; }
+    <span class="kw">public</span> <span class="ty">LocalDateTime</span> <span class="fn">getCreatedAt</span>() { <span class="kw">return</span> createdAt; }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">toString</span>() {
+        <span class="kw">return</span> <span class="ty">String</span>.<span class="fn">format</span>(<span class="str">"Order[%s] for customer %s — $%.2f (%d book(s))"</span>,
+                orderId, customerId, <span class="fn">calculateSubtotal</span>(), books.<span class="fn">size</span>());
+    }
+
+    <span class="cm">// ── BUILDER ───────────────────────────────────────────────</span>
+    <span class="kw">public static class</span> <span class="ty">Builder</span> {
+        <span class="kw">private final</span> <span class="ty">String</span> orderId;
+        <span class="kw">private final</span> <span class="ty">String</span> customerId;
+        <span class="kw">private final</span> <span class="ty">List</span>&lt;<span class="ty">Book</span>&gt; books = <span class="kw">new</span> <span class="ty">ArrayList</span>&lt;&gt;();
+
+        <span class="kw">private</span> <span class="ty">String</span> couponCode       = <span class="kw">null</span>;
+        <span class="kw">private boolean</span> giftWrapped     = <span class="kw">false</span>;
+        <span class="kw">private</span> <span class="ty">String</span> deliveryNote     = <span class="str">""</span>;
+        <span class="kw">private boolean</span> priorityShipping = <span class="kw">false</span>;
+
+        <span class="kw">public</span> <span class="fn">Builder</span>(<span class="ty">String</span> orderId, <span class="ty">String</span> customerId) {
+            <span class="kw">this</span>.orderId     = orderId;
+            <span class="kw">this</span>.customerId  = customerId;
+        }
+
+        <span class="kw">public</span> <span class="ty">Builder</span> <span class="fn">addBook</span>(<span class="ty">Book</span> book) { <span class="kw">this</span>.books.<span class="fn">add</span>(book); <span class="kw">return this</span>; }
+        <span class="kw">public</span> <span class="ty">Builder</span> <span class="fn">withCoupon</span>(<span class="ty">String</span> code) { <span class="kw">this</span>.couponCode = code; <span class="kw">return this</span>; }
+        <span class="kw">public</span> <span class="ty">Builder</span> <span class="fn">giftWrap</span>() { <span class="kw">this</span>.giftWrapped = <span class="kw">true</span>; <span class="kw">return this</span>; }
+        <span class="kw">public</span> <span class="ty">Builder</span> <span class="fn">withDeliveryNote</span>(<span class="ty">String</span> note) { <span class="kw">this</span>.deliveryNote = note; <span class="kw">return this</span>; }
+        <span class="kw">public</span> <span class="ty">Builder</span> <span class="fn">priorityShipping</span>() { <span class="kw">this</span>.priorityShipping = <span class="kw">true</span>; <span class="kw">return this</span>; }
+
+        <span class="kw">public</span> <span class="ty">Order</span> <span class="fn">build</span>() {
+            <span class="kw">if</span> (books.<span class="fn">isEmpty</span>()) {
+                <span class="kw">throw new</span> <span class="ty">IllegalStateException</span>(<span class="str">"Cannot place an order with no books."</span>);
+            }
+            <span class="kw">return new</span> <span class="ty">Order</span>(<span class="kw">this</span>);
+        }
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  SOLID — OPEN/CLOSED + LISKOV SUBSTITUTION + INTERFACE SEGREGATION
+//
+//  OPEN/CLOSED: PaymentProcessor is closed for modification.
+//  LISKOV SUBSTITUTION: Any PaymentProcessor can be substituted.
+//  INTERFACE SEGREGATION: RefundablePayment is separate because
+//  not every processor supports refunds.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-payment"><span class="kw">interface</span> <span class="ty">PaymentProcessor</span> {
+    <span class="kw">boolean</span> <span class="fn">charge</span>(<span class="ty">String</span> customerId, <span class="kw">double</span> amount);
+    <span class="ty">String</span> <span class="fn">getMethodName</span>();
+}
+
+<span class="cm">// Separate interface — only payment methods that support refunds implement this.
+// INTERFACE SEGREGATION: CreditCardPayment implements both; GiftCardPayment only the first.</span>
+<span class="kw">interface</span> <span class="ty">RefundablePayment</span> {
+    <span class="kw">boolean</span> <span class="fn">refund</span>(<span class="ty">String</span> customerId, <span class="kw">double</span> amount);
+}
+
+<span class="cm">// OPEN/CLOSED — new payment method added by extension, not modification.</span>
+<span class="kw">class</span> <span class="ty">CreditCardPayment</span> <span class="kw">implements</span> <span class="ty">PaymentProcessor</span>, <span class="ty">RefundablePayment</span> {
+
+    <span class="an">@Override</span>
+    <span class="kw">public boolean</span> <span class="fn">charge</span>(<span class="ty">String</span> customerId, <span class="kw">double</span> amount) {
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  [CreditCard] Charged $%.2f to customer %s%n"</span>, amount, customerId);
+        <span class="kw">return true</span>;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public boolean</span> <span class="fn">refund</span>(<span class="ty">String</span> customerId, <span class="kw">double</span> amount) {
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  [CreditCard] Refunded $%.2f to customer %s%n"</span>, amount, customerId);
+        <span class="kw">return true</span>;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getMethodName</span>() { <span class="kw">return</span> <span class="str">"Credit Card"</span>; }
+}
+
+<span class="kw">class</span> <span class="ty">PayPalPayment</span> <span class="kw">implements</span> <span class="ty">PaymentProcessor</span>, <span class="ty">RefundablePayment</span> {
+
+    <span class="an">@Override</span>
+    <span class="kw">public boolean</span> <span class="fn">charge</span>(<span class="ty">String</span> customerId, <span class="kw">double</span> amount) {
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  [PayPal] Charged $%.2f to customer %s%n"</span>, amount, customerId);
+        <span class="kw">return true</span>;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public boolean</span> <span class="fn">refund</span>(<span class="ty">String</span> customerId, <span class="kw">double</span> amount) {
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  [PayPal] Refunded $%.2f to customer %s%n"</span>, amount, customerId);
+        <span class="kw">return true</span>;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getMethodName</span>() { <span class="kw">return</span> <span class="str">"PayPal"</span>; }
+}
+
+<span class="cm">// Gift cards are non-refundable — implements only PaymentProcessor, NOT RefundablePayment.
+// INTERFACE SEGREGATION: we don't force a fake refund() implementation.</span>
+<span class="kw">class</span> <span class="ty">GiftCardPayment</span> <span class="kw">implements</span> <span class="ty">PaymentProcessor</span> {
+
+    <span class="kw">private final</span> <span class="ty">String</span> cardCode;
+
+    <span class="kw">public</span> <span class="fn">GiftCardPayment</span>(<span class="ty">String</span> cardCode) {
+        <span class="kw">this</span>.cardCode = cardCode;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public boolean</span> <span class="fn">charge</span>(<span class="ty">String</span> customerId, <span class="kw">double</span> amount) {
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  [GiftCard:%s] Redeemed $%.2f for customer %s%n"</span>, cardCode, amount, customerId);
+        <span class="kw">return true</span>;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getMethodName</span>() { <span class="kw">return</span> <span class="str">"Gift Card"</span>; }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  CREATIONAL PATTERN — FACTORY METHOD
+//
+//  Problem:  The checkout flow needs a PaymentProcessor, but
+//            at compile time we don't know which one.
+//  Solution: A factory method encapsulates the creation logic.
+//
+//  SOLID — OPEN/CLOSED:
+//  To add Apple Pay, add a new class + one `case` here,
+//  without changing any existing payment class or checkout logic.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-factory"><span class="kw">class</span> <span class="ty">PaymentProcessorFactory</span> {
+
+    <span class="cm">// GRASP — CREATOR
+    // PaymentProcessorFactory is the right class to create
+    // PaymentProcessor objects. It has all information needed.</span>
+    <span class="kw">public static</span> <span class="ty">PaymentProcessor</span> <span class="fn">create</span>(<span class="ty">String</span> type) {
+        <span class="kw">return switch</span> (type.<span class="fn">toLowerCase</span>()) {
+            <span class="kw">case</span> <span class="str">"creditcard"</span> -&gt; <span class="kw">new</span> <span class="ty">CreditCardPayment</span>();
+            <span class="kw">case</span> <span class="str">"paypal"</span>     -&gt; <span class="kw">new</span> <span class="ty">PayPalPayment</span>();
+            <span class="kw">case</span> <span class="str">"giftcard"</span>   -&gt; <span class="kw">new</span> <span class="ty">GiftCardPayment</span>(<span class="str">"GC-DEFAULT"</span>);
+            <span class="kw">default</span> -&gt; <span class="kw">throw new</span> <span class="ty">IllegalArgumentException</span>(<span class="str">"Unknown payment type: "</span> + type);
+        };
+    }
+
+    <span class="kw">public static</span> <span class="ty">PaymentProcessor</span> <span class="fn">createGiftCard</span>(<span class="ty">String</span> cardCode) {
+        <span class="kw">return new</span> <span class="ty">GiftCardPayment</span>(cardCode);
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  NOTIFICATION SYSTEM
+//
+//  GRASP — PURE FABRICATION
+//  NotificationService doesn't represent anything in the real
+//  bookstore world. It's an invented class that exists
+//  purely to isolate the concern of sending messages.
+//
+//  SOLID — DEPENDENCY INVERSION
+//  NotificationService depends on the Notifier abstraction,
+//  not on a concrete EmailNotifier or SMSNotifier.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-notification"><span class="kw">interface</span> <span class="ty">Notifier</span> {
+    <span class="kw">void</span> <span class="fn">send</span>(<span class="ty">String</span> recipient, <span class="ty">String</span> subject, <span class="ty">String</span> body);
+}
+
+<span class="kw">class</span> <span class="ty">EmailNotifier</span> <span class="kw">implements</span> <span class="ty">Notifier</span> {
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">send</span>(<span class="ty">String</span> recipient, <span class="ty">String</span> subject, <span class="ty">String</span> body) {
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  [Email → %s] %s%n"</span>, recipient, subject);
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"    Body: %s%n"</span>, body);
+    }
+}
+
+<span class="kw">class</span> <span class="ty">SMSNotifier</span> <span class="kw">implements</span> <span class="ty">Notifier</span> {
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">send</span>(<span class="ty">String</span> recipient, <span class="ty">String</span> subject, <span class="ty">String</span> body) {
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  [SMS → %s] %s%n"</span>, recipient, body.<span class="fn">substring</span>(<span class="num">0</span>, <span class="ty">Math</span>.<span class="fn">min</span>(body.<span class="fn">length</span>(), <span class="num">80</span>)));
+    }
+}
+
+<span class="cm">// GRASP — PURE FABRICATION (invented service with no domain counterpart)
+// SOLID — DEPENDENCY INVERSION (depends on Notifier abstraction)</span>
+<span class="kw">class</span> <span class="ty">NotificationService</span> {
+
+    <span class="kw">private final</span> <span class="ty">Notifier</span> notifier;
+
+    <span class="kw">public</span> <span class="fn">NotificationService</span>(<span class="ty">Notifier</span> notifier) {
+        <span class="kw">this</span>.notifier = notifier;
+    }
+
+    <span class="kw">public void</span> <span class="fn">sendOrderConfirmation</span>(<span class="ty">String</span> email, <span class="ty">Order</span> order) {
+        <span class="ty">String</span> subject = <span class="str">"Order Confirmed — "</span> + order.<span class="fn">getOrderId</span>();
+        <span class="ty">String</span> body    = <span class="ty">String</span>.<span class="fn">format</span>(
+            <span class="str">"Hi! Your order %s has been placed. Total: $%.2f. Thank you!"</span>,
+            order.<span class="fn">getOrderId</span>(), order.<span class="fn">calculateSubtotal</span>()
+        );
+        notifier.<span class="fn">send</span>(email, subject, body);
+    }
+
+    <span class="kw">public void</span> <span class="fn">sendLowStockAlert</span>(<span class="ty">String</span> adminEmail, <span class="ty">String</span> isbn, <span class="kw">int</span> remaining) {
+        notifier.<span class="fn">send</span>(adminEmail, <span class="str">"Low Stock Alert"</span>,
+            <span class="str">"Book ISBN "</span> + isbn + <span class="str">" has only "</span> + remaining + <span class="str">" copies left."</span>);
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  GRASP — CONTROLLER
+//
+//  CheckoutController is the single entry point that handles
+//  the "place order" system operation. It delegates every piece
+//  of real work to specialists.
+//
+//  GRASP — LOW COUPLING
+//  CheckoutController depends on abstractions (PaymentProcessor,
+//  Notifier) not concrete classes.
+//
+//  GRASP — HIGH COHESION
+//  CheckoutController only does checkout coordination.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-checkout"><span class="kw">class</span> <span class="ty">CheckoutController</span> {
+
+    <span class="kw">private final</span> <span class="ty">Inventory</span>          inventory;
+    <span class="kw">private final</span> <span class="ty">NotificationService</span> notificationService;
+    <span class="kw">private final</span> <span class="ty">PricingService</span>      pricingService;
+
+    <span class="kw">public</span> <span class="fn">CheckoutController</span>(<span class="ty">NotificationService</span> notificationService,
+                               <span class="ty">PricingService</span> pricingService) {
+        <span class="kw">this</span>.inventory           = <span class="ty">Inventory</span>.<span class="fn">getInstance</span>();
+        <span class="kw">this</span>.notificationService = notificationService;
+        <span class="kw">this</span>.pricingService      = pricingService;
+    }
+
+    <span class="cm">// GRASP — CONTROLLER
+    // This method handles the "checkout" system event.
+    // It does NOT do the work itself — it coordinates:
+    //   1. Stock check   → delegates to Inventory
+    //   2. Price calc    → delegates to PricingService
+    //   3. Payment       → delegates to PaymentProcessor
+    //   4. Notification  → delegates to NotificationService</span>
+    <span class="kw">public boolean</span> <span class="fn">checkout</span>(<span class="ty">Order</span> order, <span class="ty">String</span> customerEmail, <span class="ty">PaymentProcessor</span> processor) {
+
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"\n=== Checkout: "</span> + order.<span class="fn">getOrderId</span>() + <span class="str">" ==="</span>);
+
+        <span class="cm">// 1. Verify stock</span>
+        <span class="kw">for</span> (<span class="ty">Book</span> book : order.<span class="fn">getBooks</span>()) {
+            <span class="kw">if</span> (!inventory.<span class="fn">isAvailable</span>(book.<span class="fn">getIsbn</span>(), <span class="num">1</span>)) {
+                <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"  ✗ Out of stock: "</span> + book.<span class="fn">getTitle</span>());
+                <span class="kw">return false</span>;
+            }
+        }
+
+        <span class="cm">// 2. Calculate final price</span>
+        <span class="kw">double</span> total = pricingService.<span class="fn">calculateTotal</span>(order);
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  Total after discounts: $%.2f%n"</span>, total);
+
+        <span class="cm">// 3. Charge payment — polymorphic</span>
+        <span class="kw">boolean</span> charged = processor.<span class="fn">charge</span>(order.<span class="fn">getCustomerId</span>(), total);
+        <span class="kw">if</span> (!charged) {
+            <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"  ✗ Payment failed."</span>);
+            <span class="kw">return false</span>;
+        }
+
+        <span class="cm">// 4. Reduce inventory stock</span>
+        <span class="kw">for</span> (<span class="ty">Book</span> book : order.<span class="fn">getBooks</span>()) {
+            inventory.<span class="fn">reduce</span>(book.<span class="fn">getIsbn</span>(), <span class="num">1</span>);
+            <span class="kw">int</span> remaining = inventory.<span class="fn">getStock</span>(book.<span class="fn">getIsbn</span>());
+            <span class="kw">if</span> (remaining &lt;= <span class="num">2</span>) {
+                notificationService.<span class="fn">sendLowStockAlert</span>(<span class="str">"admin@bookstore.com"</span>, book.<span class="fn">getIsbn</span>(), remaining);
+            }
+        }
+
+        <span class="cm">// 5. Notify customer</span>
+        notificationService.<span class="fn">sendOrderConfirmation</span>(customerEmail, order);
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"  ✓ Order complete."</span>);
+        <span class="kw">return true</span>;
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  GRASP — POLYMORPHISM
+//
+//  Problem:  Orders can have different discount rules.
+//
+//  With Polymorphism, each discount strategy is a class. Adding
+//  a new coupon type means adding a new class.
+//
+//  GRASP — INDIRECTION
+//  PricingService sits between CheckoutController and the discount
+//  logic. CheckoutController never knows about specific discount
+//  classes — PricingService mediates.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-pricing"><span class="kw">interface</span> <span class="ty">DiscountStrategy</span> {
+    <span class="kw">double</span> <span class="fn">apply</span>(<span class="kw">double</span> subtotal);
+    <span class="ty">String</span> <span class="fn">describe</span>();
+}
+
+<span class="kw">class</span> <span class="ty">NoDiscount</span> <span class="kw">implements</span> <span class="ty">DiscountStrategy</span> {
+    <span class="an">@Override</span> <span class="kw">public double</span> <span class="fn">apply</span>(<span class="kw">double</span> subtotal) { <span class="kw">return</span> subtotal; }
+    <span class="an">@Override</span> <span class="kw">public</span> <span class="ty">String</span> <span class="fn">describe</span>()             { <span class="kw">return</span> <span class="str">"No discount"</span>; }
+}
+
+<span class="kw">class</span> <span class="ty">PercentageDiscount</span> <span class="kw">implements</span> <span class="ty">DiscountStrategy</span> {
+    <span class="kw">private final double</span> percent;
+    <span class="kw">private final</span> <span class="ty">String</span> label;
+
+    <span class="kw">public</span> <span class="fn">PercentageDiscount</span>(<span class="kw">double</span> percent, <span class="ty">String</span> label) {
+        <span class="kw">this</span>.percent = percent;
+        <span class="kw">this</span>.label   = label;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public double</span> <span class="fn">apply</span>(<span class="kw">double</span> subtotal) {
+        <span class="kw">return</span> subtotal * (<span class="num">1</span> - percent / <span class="num">100</span>);
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">describe</span>() {
+        <span class="kw">return</span> label + <span class="str">" ("</span> + (<span class="kw">int</span>) percent + <span class="str">"% off)"</span>;
+    }
+}
+
+<span class="cm">// GRASP — INDIRECTION: sits between CheckoutController and discount logic
+// GRASP — POLYMORPHISM: chooses the right DiscountStrategy without if/else
+// SOLID — SINGLE RESPONSIBILITY: only responsible for pricing decisions</span>
+<span class="kw">class</span> <span class="ty">PricingService</span> {
+
+    <span class="kw">private final</span> <span class="ty">Map</span>&lt;<span class="ty">String</span>, <span class="ty">DiscountStrategy</span>&gt; strategies = <span class="kw">new</span> <span class="ty">HashMap</span>&lt;&gt;() {{
+        put(<span class="kw">null</span>,      <span class="kw">new</span> <span class="ty">NoDiscount</span>());
+        put(<span class="str">"SAVE10"</span>,  <span class="kw">new</span> <span class="ty">PercentageDiscount</span>(<span class="num">10</span>, <span class="str">"Coupon SAVE10"</span>));
+        put(<span class="str">"STUDENT"</span>, <span class="kw">new</span> <span class="ty">PercentageDiscount</span>(<span class="num">15</span>, <span class="str">"Student discount"</span>));
+        put(<span class="str">"STAFF"</span>,   <span class="kw">new</span> <span class="ty">PercentageDiscount</span>(<span class="num">30</span>, <span class="str">"Staff discount"</span>));
+    }};
+
+    <span class="cm">// GRASP — INFORMATION EXPERT
+    // PricingService holds all discount rules.</span>
+    <span class="kw">public double</span> <span class="fn">calculateTotal</span>(<span class="ty">Order</span> order) {
+        <span class="kw">double</span> subtotal = order.<span class="fn">calculateSubtotal</span>();
+
+        <span class="cm">// GRASP — POLYMORPHISM: no if/else, strategy resolves the behaviour</span>
+        <span class="ty">DiscountStrategy</span> strategy = strategies.<span class="fn">getOrDefault</span>(order.<span class="fn">getCouponCode</span>(), <span class="kw">new</span> <span class="ty">NoDiscount</span>());
+        <span class="kw">double</span> total = strategy.<span class="fn">apply</span>(subtotal);
+
+        <span class="kw">if</span> (order.<span class="fn">isGiftWrapped</span>()) { total += <span class="num">3.99</span>; }
+        <span class="kw">if</span> (order.<span class="fn">isPriority</span>())    { total += <span class="num">9.99</span>; }
+
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  Pricing: subtotal=$%.2f, strategy='%s', final=$%.2f%n"</span>,
+                subtotal, strategy.<span class="fn">describe</span>(), total);
+        <span class="kw">return</span> total;
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  GRASP — PROTECTED VARIATIONS
+//
+//  Problem:  The report format might change. Today: console;
+//            tomorrow: CSV, JSON, or PDF.
+//  Solution: Wrap the unstable part (report rendering) behind a
+//            stable interface (ReportRenderer).
+//
+//  SOLID — OPEN/CLOSED:
+//  Adding a new format = new class implementing ReportRenderer.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-report"><span class="kw">interface</span> <span class="ty">ReportRenderer</span> {
+    <span class="kw">void</span> <span class="fn">render</span>(<span class="ty">SalesReport</span> report);
+}
+
+<span class="kw">class</span> <span class="ty">ConsoleReportRenderer</span> <span class="kw">implements</span> <span class="ty">ReportRenderer</span> {
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">render</span>(<span class="ty">SalesReport</span> report) {
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"\n╔═══════════════════════════════╗"</span>);
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"║        SALES REPORT           ║"</span>);
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"╚═══════════════════════════════╝"</span>);
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  Generated:   %s%n"</span>, report.<span class="fn">getGeneratedAt</span>());
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  Total orders: %d%n"</span>,  report.<span class="fn">getTotalOrders</span>());
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  Total revenue: $%.2f%n"</span>, report.<span class="fn">getTotalRevenue</span>());
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"  Average order: $%.2f%n"</span>, report.<span class="fn">getAverageOrderValue</span>());
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"  Top book: "</span> + report.<span class="fn">getTopBook</span>());
+    }
+}
+
+<span class="kw">class</span> <span class="ty">CsvReportRenderer</span> <span class="kw">implements</span> <span class="ty">ReportRenderer</span> {
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">render</span>(<span class="ty">SalesReport</span> report) {
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"\n[CSV Output]"</span>);
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"generated_at,total_orders,total_revenue,avg_order,top_book"</span>);
+        <span class="ty">System</span>.out.<span class="fn">printf</span>(<span class="str">"%s,%d,%.2f,%.2f,%s%n"</span>,
+            report.<span class="fn">getGeneratedAt</span>(), report.<span class="fn">getTotalOrders</span>(),
+            report.<span class="fn">getTotalRevenue</span>(), report.<span class="fn">getAverageOrderValue</span>(),
+            report.<span class="fn">getTopBook</span>());
+    }
+}
+
+<span class="cm">// Plain data container. SOLID — SRP: just holds report data.</span>
+<span class="kw">class</span> <span class="ty">SalesReport</span> {
+    <span class="kw">private final</span> <span class="ty">String</span> generatedAt;
+    <span class="kw">private final int</span>    totalOrders;
+    <span class="kw">private final double</span> totalRevenue;
+    <span class="kw">private final</span> <span class="ty">String</span> topBook;
+
+    <span class="kw">public</span> <span class="fn">SalesReport</span>(<span class="kw">int</span> totalOrders, <span class="kw">double</span> totalRevenue, <span class="ty">String</span> topBook) {
+        <span class="kw">this</span>.generatedAt  = <span class="ty">LocalDateTime</span>.<span class="fn">now</span>().<span class="fn">format</span>(<span class="ty">DateTimeFormatter</span>.<span class="fn">ofPattern</span>(<span class="str">"yyyy-MM-dd HH:mm"</span>));
+        <span class="kw">this</span>.totalOrders  = totalOrders;
+        <span class="kw">this</span>.totalRevenue = totalRevenue;
+        <span class="kw">this</span>.topBook      = topBook;
+    }
+
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getGeneratedAt</span>()    { <span class="kw">return</span> generatedAt; }
+    <span class="kw">public int</span>    <span class="fn">getTotalOrders</span>()    { <span class="kw">return</span> totalOrders; }
+    <span class="kw">public double</span> <span class="fn">getTotalRevenue</span>()   { <span class="kw">return</span> totalRevenue; }
+    <span class="kw">public double</span> <span class="fn">getAverageOrderValue</span>() {
+        <span class="kw">return</span> totalOrders == <span class="num">0</span> ? <span class="num">0</span> : totalRevenue / totalOrders;
+    }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getTopBook</span>()        { <span class="kw">return</span> topBook; }
+}
+
+<span class="cm">// SOLID — SRP: ReportService only generates reports.
+// GRASP — PROTECTED VARIATIONS: depends on ReportRenderer abstraction.</span>
+<span class="kw">class</span> <span class="ty">ReportService</span> {
+    <span class="kw">private final</span> <span class="ty">ReportRenderer</span> renderer;
+    <span class="kw">private final</span> <span class="ty">List</span>&lt;<span class="ty">Order</span>&gt;    completedOrders = <span class="kw">new</span> <span class="ty">ArrayList</span>&lt;&gt;();
+
+    <span class="kw">public</span> <span class="fn">ReportService</span>(<span class="ty">ReportRenderer</span> renderer) {
+        <span class="kw">this</span>.renderer = renderer;
+    }
+
+    <span class="kw">public void</span> <span class="fn">recordOrder</span>(<span class="ty">Order</span> order) {
+        completedOrders.<span class="fn">add</span>(order);
+    }
+
+    <span class="kw">public void</span> <span class="fn">printSalesReport</span>() {
+        <span class="kw">double</span> totalRevenue = completedOrders.<span class="fn">stream</span>()
+            .<span class="fn">mapToDouble</span>(<span class="ty">Order</span>::calculateSubtotal).<span class="fn">sum</span>();
+
+        <span class="ty">String</span> topBook = completedOrders.<span class="fn">stream</span>()
+            .<span class="fn">flatMap</span>(o -&gt; o.<span class="fn">getBooks</span>().<span class="fn">stream</span>())
+            .<span class="fn">map</span>(<span class="ty">Book</span>::getTitle)
+            .<span class="fn">findFirst</span>()
+            .<span class="fn">orElse</span>(<span class="str">"N/A"</span>);
+
+        <span class="ty">SalesReport</span> report = <span class="kw">new</span> <span class="ty">SalesReport</span>(completedOrders.<span class="fn">size</span>(), totalRevenue, topBook);
+        renderer.<span class="fn">render</span>(report);
+    }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  CUSTOMER
+//
+//  SOLID — SINGLE RESPONSIBILITY
+//  Customer holds customer identity data only.
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-customer"><span class="kw">class</span> <span class="ty">Customer</span> {
+    <span class="kw">private final</span> <span class="ty">String</span> id;
+    <span class="kw">private final</span> <span class="ty">String</span> name;
+    <span class="kw">private final</span> <span class="ty">String</span> email;
+
+    <span class="kw">public</span> <span class="fn">Customer</span>(<span class="ty">String</span> id, <span class="ty">String</span> name, <span class="ty">String</span> email) {
+        <span class="kw">this</span>.id    = id;
+        <span class="kw">this</span>.name  = name;
+        <span class="kw">this</span>.email = email;
+    }
+
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getId</span>()    { <span class="kw">return</span> id; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getName</span>()  { <span class="kw">return</span> name; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getEmail</span>() { <span class="kw">return</span> email; }
+}</span>
+
+
+<span class="cm-h">// ─────────────────────────────────────────────────────────────
+//  MAIN — wires everything together and runs a demo scenario
+// ─────────────────────────────────────────────────────────────</span>
+<span class="code-section" id="sec-main"><span class="kw">public class</span> <span class="ty">BookstoreDesignPrinciples</span> {
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="ty">String</span>[] args) {
+
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"=== Bookstore Design Principles Demo ===\n"</span>);
+
+        <span class="cm">// ── Catalogue ───────────────────────────────────────</span>
+        <span class="ty">Book</span> cleanCode = <span class="kw">new</span> <span class="ty">Book</span>(<span class="str">"978-0-13-468599-1"</span>, <span class="str">"Clean Code"</span>,
+                                  <span class="str">"Robert C. Martin"</span>, <span class="num">39.99</span>);
+        <span class="ty">Book</span> gof       = <span class="kw">new</span> <span class="ty">Book</span>(<span class="str">"978-0-201-63361-0"</span>, <span class="str">"Design Patterns"</span>,
+                                  <span class="str">"Gang of Four"</span>, <span class="num">54.99</span>);
+        <span class="ty">Book</span> cLang     = <span class="kw">new</span> <span class="ty">Book</span>(<span class="str">"978-0-13-110362-7"</span>, <span class="str">"The C Programming Language"</span>,
+                                  <span class="str">"Kernighan &amp; Ritchie"</span>, <span class="num">44.99</span>);
+
+        <span class="cm">// PROTOTYPE — create a sale clone without touching the original</span>
+        <span class="ty">Book</span> cleanCodeSale = cleanCode.<span class="fn">cloneWithDiscount</span>(<span class="num">20</span>);
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"Original:   "</span> + cleanCode);
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"Sale clone: "</span> + cleanCodeSale);
+
+        <span class="cm">// ── Customers ───────────────────────────────────────</span>
+        <span class="ty">Customer</span> alice = <span class="kw">new</span> <span class="ty">Customer</span>(<span class="str">"C001"</span>, <span class="str">"Alice"</span>,   <span class="str">"alice@example.com"</span>);
+        <span class="ty">Customer</span> bob   = <span class="kw">new</span> <span class="ty">Customer</span>(<span class="str">"C002"</span>, <span class="str">"Bob"</span>,     <span class="str">"bob@example.com"</span>);
+        <span class="ty">Customer</span> carol = <span class="kw">new</span> <span class="ty">Customer</span>(<span class="str">"C003"</span>, <span class="str">"Carol"</span>,   <span class="str">"carol@example.com"</span>);
+
+        <span class="cm">// ── Infrastructure (wired via Dependency Inversion) ──</span>
+        <span class="ty">NotificationService</span> notifications = <span class="kw">new</span> <span class="ty">NotificationService</span>(<span class="kw">new</span> <span class="ty">EmailNotifier</span>());
+        <span class="ty">PricingService</span>      pricing       = <span class="kw">new</span> <span class="ty">PricingService</span>();
+        <span class="ty">CheckoutController</span>  checkout      = <span class="kw">new</span> <span class="ty">CheckoutController</span>(notifications, pricing);
+
+        <span class="ty">ReportService</span> reports = <span class="kw">new</span> <span class="ty">ReportService</span>(<span class="kw">new</span> <span class="ty">ConsoleReportRenderer</span>());
+
+        <span class="cm">// ── FACTORY — create payment processors from strings ─</span>
+        <span class="ty">PaymentProcessor</span> alicePayment = <span class="ty">PaymentProcessorFactory</span>.<span class="fn">create</span>(<span class="str">"creditcard"</span>);
+        <span class="ty">PaymentProcessor</span> bobPayment   = <span class="ty">PaymentProcessorFactory</span>.<span class="fn">create</span>(<span class="str">"paypal"</span>);
+        <span class="ty">PaymentProcessor</span> carolPayment = <span class="ty">PaymentProcessorFactory</span>.<span class="fn">createGiftCard</span>(<span class="str">"GC-XMAS50"</span>);
+
+        <span class="cm">// ── BUILDER — construct orders step by step ──────────</span>
+        <span class="ty">Order</span> aliceOrder = <span class="kw">new</span> <span class="ty">Order</span>.<span class="ty">Builder</span>(<span class="str">"ORD-001"</span>, alice.<span class="fn">getId</span>())
+                .<span class="fn">addBook</span>(cleanCode)
+                .<span class="fn">addBook</span>(gof)
+                .<span class="fn">withCoupon</span>(<span class="str">"STUDENT"</span>)
+                .<span class="fn">giftWrap</span>()
+                .<span class="fn">withDeliveryNote</span>(<span class="str">"Please leave at front door"</span>)
+                .<span class="fn">build</span>();
+
+        <span class="ty">Order</span> bobOrder = <span class="kw">new</span> <span class="ty">Order</span>.<span class="ty">Builder</span>(<span class="str">"ORD-002"</span>, bob.<span class="fn">getId</span>())
+                .<span class="fn">addBook</span>(cLang)
+                .<span class="fn">priorityShipping</span>()
+                .<span class="fn">build</span>();
+
+        <span class="ty">Order</span> carolOrder = <span class="kw">new</span> <span class="ty">Order</span>.<span class="ty">Builder</span>(<span class="str">"ORD-003"</span>, carol.<span class="fn">getId</span>())
+                .<span class="fn">addBook</span>(cleanCodeSale)
+                .<span class="fn">withCoupon</span>(<span class="str">"SAVE10"</span>)
+                .<span class="fn">build</span>();
+
+        <span class="cm">// ── Process orders ───────────────────────────────────</span>
+        <span class="kw">boolean</span> ok1 = checkout.<span class="fn">checkout</span>(aliceOrder, alice.<span class="fn">getEmail</span>(), alicePayment);
+        <span class="kw">if</span> (ok1) reports.<span class="fn">recordOrder</span>(aliceOrder);
+
+        <span class="kw">boolean</span> ok2 = checkout.<span class="fn">checkout</span>(bobOrder,   bob.<span class="fn">getEmail</span>(),   bobPayment);
+        <span class="kw">if</span> (ok2) reports.<span class="fn">recordOrder</span>(bobOrder);
+
+        <span class="kw">boolean</span> ok3 = checkout.<span class="fn">checkout</span>(carolOrder, carol.<span class="fn">getEmail</span>(), carolPayment);
+        <span class="kw">if</span> (ok3) reports.<span class="fn">recordOrder</span>(carolOrder);
+
+        <span class="cm">// ── Sales report (PROTECTED VARIATIONS in action) ────</span>
+        reports.<span class="fn">printSalesReport</span>();
+
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"\n--- Same report, different renderer ---"</span>);
+        <span class="ty">ReportService</span> csvReports = <span class="kw">new</span> <span class="ty">ReportService</span>(<span class="kw">new</span> <span class="ty">CsvReportRenderer</span>());
+        csvReports.<span class="fn">recordOrder</span>(aliceOrder);
+        csvReports.<span class="fn">recordOrder</span>(bobOrder);
+        csvReports.<span class="fn">recordOrder</span>(carolOrder);
+        csvReports.<span class="fn">printSalesReport</span>();
+
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="str">"\n=== All principles demonstrated. ==="</span>);
+    }
+}</span>
+</pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       RIGHT — PANEL
+  ═══════════════════════════════════════════ -->
+  <div class="panel">
+    <div class="panel-tabs">
+      <button class="tab-btn active" onclick="switchTab('grasp')">GRASP</button>
+      <button class="tab-btn" onclick="switchTab('solid')">SOLID</button>
+      <button class="tab-btn" onclick="switchTab('patterns')">Patterns</button>
+      <button class="tab-btn" onclick="switchTab('map')">Class Map</button>
+    </div>
+    <div class="panel-body">
+
+      <!-- ── GRASP TAB ── -->
+      <div class="tab-content visible" id="tab-grasp">
+        <div class="section-heading">9 GRASP Principles</div>
+
+        <div class="p-card grasp" onclick="highlight('sec-inventory','orange')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Information Expert</span>
+            <span class="p-abbr">IE</span>
+          </div>
+          <div class="p-desc">Assign responsibility to the class that has the information needed to fulfil it. Don't ask other classes for their data — ask the class that owns it to do the work.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-inventory','orange')">Inventory</span> <span onclick="event.stopPropagation();highlight('sec-order','orange')">Order</span> <span onclick="event.stopPropagation();highlight('sec-pricing','orange')">PricingService</span></div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-factory','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Creator</span>
+            <span class="p-abbr">CR</span>
+          </div>
+          <div class="p-desc">Assign class B the responsibility to create class A if B aggregates, contains, or closely uses A. Avoids scattering construction logic across unrelated classes.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-factory','teal')">PaymentProcessorFactory</span></div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-checkout','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Controller</span>
+            <span class="p-abbr">CTRL</span>
+          </div>
+          <div class="p-desc">A non-UI class that handles a system event. It receives the input, decides who should do what, and delegates. It is NOT where the work happens — it coordinates.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-checkout','teal')">CheckoutController</span></div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-checkout','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Low Coupling</span>
+            <span class="p-abbr">LC</span>
+          </div>
+          <div class="p-desc">Minimise dependencies between classes. Program to interfaces, not concrete implementations. A change in one class should rarely ripple to another.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-checkout','teal')">CheckoutController</span> <span onclick="event.stopPropagation();highlight('sec-notification','teal')">NotificationService</span></div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-checkout','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">High Cohesion</span>
+            <span class="p-abbr">HC</span>
+          </div>
+          <div class="p-desc">Keep each class focused on a narrowly related set of responsibilities. A highly cohesive class is easier to understand, maintain, and reuse.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-checkout','teal')">CheckoutController</span> <span onclick="event.stopPropagation();highlight('sec-inventory','teal')">Inventory</span></div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-pricing','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Polymorphism</span>
+            <span class="p-abbr">POLY</span>
+          </div>
+          <div class="p-desc">Use polymorphic operations to handle varying behaviour by type. Eliminate if/else type-checking with overriding — each subtype handles its own variation cleanly.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-pricing','teal')">DiscountStrategy / PricingService</span> <span onclick="event.stopPropagation();highlight('sec-payment','teal')">PaymentProcessor</span></div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-notification','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Pure Fabrication</span>
+            <span class="p-abbr">PF</span>
+          </div>
+          <div class="p-desc">An invented class with no real-world counterpart, created purely to achieve Low Coupling and High Cohesion. It doesn't represent a domain concept — it serves a design concern.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-notification','teal')">NotificationService</span></div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-pricing','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Indirection</span>
+            <span class="p-abbr">IND</span>
+          </div>
+          <div class="p-desc">Introduce an intermediate object to decouple two classes. The middleman absorbs change, so neither end needs to know about the other's internals.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-pricing','teal')">PricingService</span> (mediates between Checkout and discount logic)</div>
+        </div>
+
+        <div class="p-card grasp" onclick="highlight('sec-report','teal')">
+          <div class="p-card-top">
+            <span class="p-badge grasp">GRASP</span>
+            <span class="p-name">Protected Variations</span>
+            <span class="p-abbr">PV</span>
+          </div>
+          <div class="p-desc">Identify points of predicted variation, then wrap them behind a stable interface. The rest of the system never sees the change — it's shielded by the abstraction.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-report','teal')">ReportRenderer interface</span> <span onclick="event.stopPropagation();highlight('sec-notification','teal')">Notifier interface</span></div>
+        </div>
+      </div>
+
+      <!-- ── SOLID TAB ── -->
+      <div class="tab-content" id="tab-solid">
+        <div class="section-heading">5 SOLID Principles</div>
+
+        <div class="p-card solid" onclick="highlight('sec-inventory','purple')">
+          <div class="p-card-top">
+            <span class="p-badge solid">SOLID</span>
+            <span class="p-name">Single Responsibility</span>
+            <span class="p-abbr">S</span>
+          </div>
+          <div class="p-desc">A class should have one, and only one, reason to change. Each class owns exactly one concern; mixing concerns creates fragile, hard-to-test code.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-inventory','purple')">Inventory</span> <span onclick="event.stopPropagation();highlight('sec-book','purple')">Book</span> <span onclick="event.stopPropagation();highlight('sec-customer','purple')">Customer</span> <span onclick="event.stopPropagation();highlight('sec-report','purple')">SalesReport</span></div>
+        </div>
+
+        <div class="p-card solid" onclick="highlight('sec-payment','purple')">
+          <div class="p-card-top">
+            <span class="p-badge solid">SOLID</span>
+            <span class="p-name">Open / Closed</span>
+            <span class="p-abbr">O</span>
+          </div>
+          <div class="p-desc">Software entities should be open for extension, but closed for modification. Add new behaviour by adding new classes — never by editing existing ones.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-payment','purple')">PaymentProcessor</span> <span onclick="event.stopPropagation();highlight('sec-report','purple')">ReportRenderer</span> <span onclick="event.stopPropagation();highlight('sec-pricing','purple')">DiscountStrategy</span></div>
+        </div>
+
+        <div class="p-card solid" onclick="highlight('sec-payment','purple')">
+          <div class="p-card-top">
+            <span class="p-badge solid">SOLID</span>
+            <span class="p-name">Liskov Substitution</span>
+            <span class="p-abbr">L</span>
+          </div>
+          <div class="p-desc">Subtypes must be substitutable for their base types without breaking the program. Any PaymentProcessor impl can be swapped in without the caller noticing.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-payment','purple')">CreditCardPayment / PayPalPayment / GiftCardPayment</span></div>
+        </div>
+
+        <div class="p-card solid" onclick="highlight('sec-payment','purple')">
+          <div class="p-card-top">
+            <span class="p-badge solid">SOLID</span>
+            <span class="p-name">Interface Segregation</span>
+            <span class="p-abbr">I</span>
+          </div>
+          <div class="p-desc">Clients should not be forced to depend on interfaces they don't use. Split fat interfaces into focused ones — GiftCardPayment doesn't implement RefundablePayment it can't honour.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-payment','purple')">PaymentProcessor + RefundablePayment</span></div>
+        </div>
+
+        <div class="p-card solid" onclick="highlight('sec-notification','purple')">
+          <div class="p-card-top">
+            <span class="p-badge solid">SOLID</span>
+            <span class="p-name">Dependency Inversion</span>
+            <span class="p-abbr">D</span>
+          </div>
+          <div class="p-desc">High-level modules should not depend on low-level modules. Both should depend on abstractions. NotificationService depends on Notifier, not EmailNotifier — swap channels freely.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-notification','purple')">NotificationService → Notifier</span> <span onclick="event.stopPropagation();highlight('sec-checkout','purple')">CheckoutController → PaymentProcessor</span></div>
+        </div>
+      </div>
+
+      <!-- ── PATTERNS TAB ── -->
+      <div class="tab-content" id="tab-patterns">
+        <div class="section-heading">4 Creational Design Patterns</div>
+
+        <div class="p-card pattern" onclick="highlight('sec-inventory','orange')">
+          <div class="p-card-top">
+            <span class="p-badge pattern">Pattern</span>
+            <span class="p-name">Singleton</span>
+            <span class="p-abbr">①</span>
+          </div>
+          <div class="p-desc">Ensure a class has exactly one instance and provide a global access point. Uses a private constructor and a static <code>getInstance()</code> method. Crucial when a shared mutable resource must stay consistent.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-inventory','orange')">Inventory.getInstance()</span></div>
+        </div>
+
+        <div class="p-card pattern" onclick="highlight('sec-book','orange')">
+          <div class="p-card-top">
+            <span class="p-badge pattern">Pattern</span>
+            <span class="p-name">Prototype</span>
+            <span class="p-abbr">②</span>
+          </div>
+          <div class="p-desc">Create new objects by cloning an existing one. Faster than re-fetching or rebuilding from scratch, and protects the original from mutation. The clone starts identical, then gets tailored.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-book','orange')">Book.cloneWithDiscount()</span></div>
+        </div>
+
+        <div class="p-card pattern" onclick="highlight('sec-factory','orange')">
+          <div class="p-card-top">
+            <span class="p-badge pattern">Pattern</span>
+            <span class="p-name">Factory Method</span>
+            <span class="p-abbr">③</span>
+          </div>
+          <div class="p-desc">Define an interface for creating an object, but let a factory class decide which class to instantiate. Callers only say what they want, never how to build it. Supports OCP perfectly.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-factory','orange')">PaymentProcessorFactory.create()</span></div>
+        </div>
+
+        <div class="p-card pattern" onclick="highlight('sec-order','orange')">
+          <div class="p-card-top">
+            <span class="p-badge pattern">Pattern</span>
+            <span class="p-name">Builder</span>
+            <span class="p-abbr">④</span>
+          </div>
+          <div class="p-desc">Construct a complex object step by step using descriptive method calls, then call <code>build()</code>. Eliminates unreadable telescoping constructors and makes optional parameters self-documenting.</div>
+          <div class="p-where">In code: <span onclick="event.stopPropagation();highlight('sec-order','orange')">Order.Builder</span></div>
+        </div>
+      </div>
+
+      <!-- ── MAP TAB ── -->
+      <div class="tab-content" id="tab-map">
+        <div class="map-intro">Click a class or any tag to jump to its code section. Tags show which principles each class demonstrates.</div>
+
+        <div class="map-class" onclick="highlight('sec-inventory','orange')">
+          <div class="map-class-name">Inventory</div>
+          <div class="map-tags">
+            <span class="map-tag pattern" onclick="event.stopPropagation();switchTab('patterns');highlight('sec-inventory','orange')">Singleton</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-inventory','teal')">Information Expert</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-inventory','purple')">SRP</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-book','orange')">
+          <div class="map-class-name">Book</div>
+          <div class="map-tags">
+            <span class="map-tag pattern" onclick="event.stopPropagation();switchTab('patterns');highlight('sec-book','orange')">Prototype</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-book','teal')">Information Expert</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-book','purple')">SRP</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-order','orange')">
+          <div class="map-class-name">Order + Order.Builder</div>
+          <div class="map-tags">
+            <span class="map-tag pattern" onclick="event.stopPropagation();switchTab('patterns');highlight('sec-order','orange')">Builder</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-order','teal')">Information Expert</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-payment','purple')">
+          <div class="map-class-name">PaymentProcessor + Impls</div>
+          <div class="map-tags">
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-payment','purple')">OCP</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-payment','purple')">LSP</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-payment','purple')">ISP</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-payment','teal')">Polymorphism</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-factory','orange')">
+          <div class="map-class-name">PaymentProcessorFactory</div>
+          <div class="map-tags">
+            <span class="map-tag pattern" onclick="event.stopPropagation();switchTab('patterns');highlight('sec-factory','orange')">Factory Method</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-factory','teal')">Creator</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-factory','purple')">OCP</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-notification','teal')">
+          <div class="map-class-name">NotificationService + Notifier</div>
+          <div class="map-tags">
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-notification','teal')">Pure Fabrication</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-notification','purple')">DIP</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-notification','teal')">Protected Variations</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-checkout','teal')">
+          <div class="map-class-name">CheckoutController</div>
+          <div class="map-tags">
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-checkout','teal')">Controller</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-checkout','teal')">Low Coupling</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-checkout','teal')">High Cohesion</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-pricing','teal')">
+          <div class="map-class-name">PricingService + DiscountStrategy</div>
+          <div class="map-tags">
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-pricing','teal')">Polymorphism</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-pricing','teal')">Indirection</span>
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-pricing','teal')">Information Expert</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-pricing','purple')">SRP</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-pricing','purple')">OCP</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-report','teal')">
+          <div class="map-class-name">ReportService + ReportRenderer</div>
+          <div class="map-tags">
+            <span class="map-tag grasp" onclick="event.stopPropagation();switchTab('grasp');highlight('sec-report','teal')">Protected Variations</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-report','purple')">OCP</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-report','purple')">SRP</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-customer','purple')">
+          <div class="map-class-name">Customer</div>
+          <div class="map-tags">
+            <span class="map-tag solid" onclick="event.stopPropagation();switchTab('solid');highlight('sec-customer','purple')">SRP</span>
+          </div>
+        </div>
+
+        <div class="map-class" onclick="highlight('sec-main','orange')">
+          <div class="map-class-name">BookstoreDesignPrinciples (main)</div>
+          <div class="map-tags">
+            <span class="map-tag pattern" onclick="event.stopPropagation();highlight('sec-main','orange')">All patterns wired</span>
+            <span class="map-tag solid" onclick="event.stopPropagation();highlight('sec-main','purple')">DIP in action</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  // ── Tab switching ──
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => {
+      b.classList.toggle('active', ['grasp','solid','patterns','map'][i] === name);
+    });
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('visible'));
+    document.getElementById('tab-' + name).classList.add('visible');
+  }
+
+  // ── Highlight + scroll ──
+  let hlTimeout = null;
+
+  function highlight(sectionId, colour) {
+    // Clear all active highlights
+    document.querySelectorAll('.code-section').forEach(el => {
+      el.classList.remove('active', 'active-teal', 'active-purple');
+    });
+    document.querySelectorAll('.p-card').forEach(el => el.classList.remove('active-card'));
+
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+
+    const cls = colour === 'teal' ? 'active-teal' : colour === 'purple' ? 'active-purple' : 'active';
+    el.classList.add(cls);
+
+    // Scroll code panel to element using getBoundingClientRect for accuracy
+    const scroll = document.getElementById('codeScroll');
+    const scrollRect = scroll.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    // Calculate the element's position relative to the scroll container's current scroll
+    const elTopInScroll = elRect.top - scrollRect.top + scroll.scrollTop;
+    const target = Math.max(0, elTopInScroll - scroll.clientHeight / 3);
+    scroll.scrollTo({ top: target, behavior: 'smooth' });
+
+    // Update progress bar
+    clearTimeout(hlTimeout);
+    const pct = Math.min(100, Math.round((elTopInScroll / scroll.scrollHeight) * 100));
+    document.getElementById('progress').style.width = pct + '%';
+    hlTimeout = setTimeout(() => {
+      document.getElementById('progress').style.width = '0%';
+    }, 1200);
+
+    // Toast
+    const names = {
+      'sec-inventory': 'Inventory',
+      'sec-book': 'Book',
+      'sec-order': 'Order + Builder',
+      'sec-payment': 'PaymentProcessor',
+      'sec-factory': 'PaymentProcessorFactory',
+      'sec-notification': 'NotificationService',
+      'sec-checkout': 'CheckoutController',
+      'sec-pricing': 'PricingService',
+      'sec-report': 'ReportService',
+      'sec-customer': 'Customer',
+      'sec-main': 'main()'
+    };
+    showToast('→ ' + (names[sectionId] || sectionId));
+  }
+
+  // ── Toast ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+  }
+
+  // ── Scroll progress ──
+  document.getElementById('codeScroll').addEventListener('scroll', function() {
+    const pct = (this.scrollTop / (this.scrollHeight - this.clientHeight)) * 100;
+    document.getElementById('progress').style.width = Math.min(100, pct) + '%';
+  });
+</script>
+</body>
+</html>
